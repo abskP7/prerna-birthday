@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Prerna ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ padding:20px 14px;
+ text-align:center;
+ font-family:Georgia,serif;
+ color:#793b59;
+ background:linear-gradient(145deg,#fff0f6,#ffc9df,#fff5fa);
+ overflow-x:hidden;
+}
+
+.card{
+ max-width:550px;
+ margin:20px auto;
+ padding:30px 20px;
+ background:#fffafd;
+ border:2px solid #ffc0d8;
+ border-radius:28px;
+ box-shadow:0 12px 35px #b8327030;
+ position:relative;
+ z-index:2;
+}
+
+.hidden{display:none!important}
+
+h1{font-size:38px;color:#c0447c;font-weight:normal}
+h2{font-size:27px;color:#c0447c;font-weight:normal}
+
+p{
+ font-size:17px;
+ line-height:1.8;
+ white-space:pre-line;
+}
+
+.small{font-size:12px;color:#a76c86}
+
+button{
+ border:0;
+ border-radius:30px;
+ padding:14px 25px;
+ background:#d6538c;
+ color:white;
+ font-size:16px;
+ margin:12px;
+}
+
+#intro{
+ position:fixed;
+ inset:0;
+ z-index:10;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:linear-gradient(145deg,#ffe7f1,#ffc2dc,#fff0f7);
+}
+
+.intro-box{
+ width:100%;
+ max-width:420px;
+ background:#fffafd;
+ border:2px solid #ffc0d8;
+ border-radius:28px;
+ padding:35px 20px;
+ box-shadow:0 15px 40px #b8327030;
+}
+
+.gift{
+ font-size:90px;
+ animation:giftFloat 2s ease-in-out infinite;
+}
+
+@keyframes giftFloat{
+ 50%{transform:translateY(-15px) rotate(4deg)}
+}
+
+.intro-title{font-size:30px;color:#c0447c}
+
+.open-btn{animation:pulse 1.5s infinite}
+
+@keyframes pulse{
+ 50%{transform:scale(1.06);box-shadow:0 0 25px #ed80b2}
+}
+
+.reveal{animation:reveal 1.3s ease both}
+
+@keyframes reveal{
+ from{opacity:0;transform:translateY(60px) scale(.9)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.heart{
+ font-size:65px;
+ animation:heartbeat 1.3s infinite;
+}
+
+@keyframes heartbeat{
+ 50%{transform:scale(1.18)}
+}
+
+.floating{
+ position:fixed;
+ bottom:-40px;
+ z-index:1;
+ pointer-events:none;
+ animation:floatUp 6s linear forwards;
+}
+
+@keyframes floatUp{
+ 0%{transform:translateY(0);opacity:0}
+ 15%{opacity:1}
+ 100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+/* PHOTO GALLERY */
+
+.gallery{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:25px;
+ margin:30px 0;
+}
+
+.polaroid{
+ width:90%;
+ max-width:330px;
+ padding:12px 12px 22px;
+ background:white;
+ border-radius:5px;
+ box-shadow:0 10px 25px #9c426040;
+ transform:rotate(-3deg);
+ animation:photoShow 1.5s ease both;
+}
+
+.polaroid:nth-child(2){
+ transform:rotate(3deg);
+ animation-delay:.5s;
+}
+
+.polaroid img{
+ width:100%;
+ height:auto;
+ max-height:430px;
+ object-fit:cover;
+ border-radius:3px;
+ display:block;
+}
+
+.polaroid p{
+ font-size:17px;
+ color:#c0447c;
+ margin:14px 0 0;
+}
+
+@keyframes photoShow{
+ from{opacity:0;transform:translateY(50px) scale(.85)}
+ to{opacity:1;transform:translateY(0) rotate(-3deg) scale(1)}
+}
+
+.polaroid:nth-child(2){
+ animation-name:photoShowSecond;
+}
+
+@keyframes photoShowSecond{
+ from{opacity:0;transform:translateY(50px) scale(.85)}
+ to{opacity:1;transform:translateY(0) rotate(3deg) scale(1)}
+}
+
+video{
+ width:100%;
+ border-radius:18px;
+ margin:15px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+ <div class="intro-box">
+  <div class="gift">🎁</div>
+  <div class="intro-title">A Gift For You, Prerna!</div>
+  <p>Someone has created something special just for you. 💗</p>
+  <button class="open-btn" onclick="openGift()">
+   Open Your Gift ♡
+  </button>
+  <p class="small">Made with lots of love ❤️</p>
+ </div>
+</div>
+
+<div class="card hidden" id="main">
+
+ <div class="heart">💗</div>
+ <p id="day"></p>
+ <h1>Hey My Love!</h1>
+ <h2 id="title"></h2>
+
+ <div id="media"></div>
+
+ <p id="message"></p>
+ <p id="ending"></p>
+
+ <p class="small">Made with love, just for Prerna ♡</p>
+
+</div>
+
+<script>
+
+const birthday = new Date(2026,11,8);
+
+const surprises = [
+
+{
+title:"A Little Surprise 💌",
+message:`Hey My Love! ❤️
+
+This is my special gift for you.
+
+Today is the first day of your birthday month, and I wanted to make it a little more beautiful for you.
+
+Your birthday is not just a special date for me; it's the day when someone truly special came into this world. 💗
+
+Teri muskurahat meri pehchaan ban jaaye,
+Teri khushi meri jaan ban jaaye,
+Yun toh likh sakta hoon hazaaron alfaaz tere liye,
+Bas tu meri har dua ka ek khoobsurat anjaam ban jaaye. 🌷
+
+And my love, this is just the beginning. I have 7 more little surprises waiting for you.
+
+Keep smiling, my favourite person. 🥹❤️`,
+ending:"With lots of love, Yours Forever ♡"
+},
+
+{
+title:"Our Memories 📸",
+message:`Some moments become memories, and some memories become our favourite stories.
+
+Today, I want to share a few beautiful moments with you.
+
+Every picture has a little story of its own. ❤️`,
+ending:"More beautiful memories are waiting for us. ♡"
+},
+
+{
+title:"Reasons I Adore You ❤️",
+message:`Your smile, your little habits, your way of talking and all those little things that make you special.
+
+There are more reasons than I can ever count.
+
+You are special in ways words cannot explain. 🌷`,
+ending:"Never stop smiling, my favourite person. ♡"
+},
+
+{
+title:"My Feelings 💗",
+message:`Sometimes words are not enough to explain what someone means to us.
+
+But today I just want you to know that you hold a very special place in my heart.
+
+Some feelings are simply too beautiful for words. 🥹`,
+ending:"Sending you a big hug! 🫂"
+},
+
+{
+title:"Our Little Moments 🎬",
+message:`Every little moment has its own magic.
+
+The smiles, the laughter and the memories...
+
+I hope we always have beautiful moments to remember.
+
+Let's make many more memories together. ❤️`,
+ending:"Our story has many more pages to come. ♡"
+},
+
+{
+title:"A Promise For You 🫶",
+message:`I promise to always value honesty, kindness, respect and care.
+
+I hope your life is always full of happiness, beautiful dreams and endless smiles.
+
+You deserve the very best. 💗`,
+ending:"A little promise from my heart. 💌"
+},
+
+{
+title:"One More Sleep ✨",
+message:`Tomorrow is your special day!
+
+Seven little surprises have brought us to this moment.
+
+I hope this little countdown has made you smile.
+
+One last and the biggest surprise is waiting for you! 🎂`,
+ending:"See you tomorrow, Birthday Girl! ❤️"
+},
+
+{
+title:"Happy Birthday Prerna! 🎂",
+message:`Happiest Birthday, My Love! ❤️
+
+May your life be filled with happiness, beautiful dreams, success and endless smiles.
+
+You deserve all the beautiful things in this world.
+
+Keep shining and never stop smiling. 🌷
+
+May every new day bring you another reason to be happy.
+
+Happy Birthday once again, Prerna! 🥹💗`,
+ending:"Lots of love, always and forever. ♡"
+}
+
+];
+
+const params = new URLSearchParams(location.search);
+const day = Number(params.get("day") || 1);
+
+const today = new Date();
+today.setHours(0,0,0,0);
+
+const unlockDate = new Date(birthday);
+unlockDate.setDate(unlockDate.getDate()-8+day);
+
+const main = document.getElementById("main");
+const intro = document.getElementById("intro");
+
+if(!Number.isInteger(day) || day<1 || day>8){
+
+ intro.innerHTML="<div class='intro-box'><h1>Oops! 💗</h1><p>Invalid surprise link.</p></div>";
+
+}else if(today < unlockDate){
+
+ intro.innerHTML="<div class='intro-box'><div class='gift'>🔒</div><h1>Surprise Coming Soon!</h1><p>Your surprise is waiting for its special day. 💗</p></div>";
+
+}else{
+
+ const item=surprises[day-1];
+
+ document.getElementById("day").textContent=
+ "A SPECIAL SURPRISE · DAY "+day+" OF 8";
+
+ document.getElementById("title").textContent=item.title;
+ document.getElementById("message").textContent=item.message;
+ document.getElementById("ending").textContent=item.ending;
+
+ const media=document.getElementById("media");
+
+ if(day===1){
+
+  const gallery=document.createElement("div");
+  gallery.className="gallery";
+
+  const photos=[
+   ["assets/photos/day1.jpg","My Favourite Smile ❤️"],
+   ["assets/photos/day1b.jpg","Beautiful Memories 🌷"]
+  ];
+
+  photos.forEach(([src,caption])=>{
+
+   const frame=document.createElement("div");
+   frame.className="polaroid";
+
+   const img=document.createElement("img");
+   img.src=src;
+   img.alt=caption;
+
+   img.onerror=()=>{
+    frame.innerHTML="<p>Photo not found. Please check the file name.</p>";
+   };
+
+   const text=document.createElement("p");
+   text.textContent=caption;
+
+   frame.appendChild(img);
+   frame.appendChild(text);
+   gallery.appendChild(frame);
+
+  });
+
+  media.appendChild(gallery);
+
+ }else{
+
+  const img=document.createElement("img");
+  img.src="assets/photos/day"+day+".jpg";
+  img.className="polaroid";
+  img.onerror=()=>img.style.display="none";
+  media.appendChild(img);
+
+ }
+
+ const video=document.createElement("video");
+ video.src="assets/videos/day"+day+".mp4";
+ video.controls=true;
+ video.playsInline=true;
+ video.onerror=()=>video.style.display="none";
+ media.appendChild(video);
+
+}
+
+function openGift(){
+
+ if(today < unlockDate || day<1 || day>8)return;
+
+ intro.style.transition="opacity 1s";
+ intro.style.opacity="0";
+
+ setTimeout(()=>{
+  intro.classList.add("hidden");
+  main.classList.remove("hidden");
+  main.classList.add("reveal");
+  window.scrollTo({top:0,behavior:"smooth"});
+  startHearts();
+ },800);
+
+}
+
+function startHearts(){
+
+ const symbols=["💗","💕","💖","🌸","✨","♡"];
+
+ setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="floating";
+  heart.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  heart.style.left=Math.random()*95+"%";
+  heart.style.fontSize=(18+Math.random()*20)+"px";
+  heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8500);
+
+ },500);
+
+}
+
+</script>
+
+</body>
+</html>
