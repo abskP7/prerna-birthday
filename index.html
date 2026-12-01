@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<audio id="bgMusic" loop>
+<audio id="bgMusic" loop controls>
     <source src="birthday-music.mp3" type="audio/mpeg">
 </audio>
 <div class="intro" id="intro">
@@ -86,7 +86,6 @@
 <script>
 
 function openCard() {
-    const music = document.getElementById("bgMusic");
 
 music.volume = 1;
 music.currentTime = 0;
