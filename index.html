@@ -86,7 +86,14 @@
 <script>
 
 function openCard() {
-    document.getElementById("bgMusic").play();
+    const music = document.getElementById("bgMusic");
+
+music.volume = 1;
+music.currentTime = 0;
+
+music.play().catch(error => {
+    alert("Music Error: " + error.name);
+});
     document.getElementById("intro").classList.add("fade-out");
 
     setTimeout(function() {
