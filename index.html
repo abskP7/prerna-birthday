@@ -4,579 +4,298 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Prerna 💚</title>
+<title>Prerna's Birthday Surprise ❤️</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap');
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
+*{box-sizing:border-box}
 body{
-    min-height:100vh;
-    font-family:'Poppins',sans-serif;
-    background:linear-gradient(145deg,#eafff2,#c8f0d9,#f5fff8);
-    color:#315d49;
-    overflow-x:hidden;
+ margin:0;
+ color:white;
+ text-align:center;
+ font-family:Georgia,serif;
+ background:linear-gradient(145deg,#211633,#51365d,#a66c91);
+ overflow-x:hidden;
 }
-
-.heart{
-    position:fixed;
-    bottom:-40px;
-    color:#65b98c;
-    opacity:.5;
-    pointer-events:none;
-    z-index:0;
-    animation:float 10s linear infinite;
+.scene{
+ display:none;
+ min-height:100vh;
+ padding:35px 18px;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ animation:fade 1s;
 }
-
-@keyframes float{
-    0%{transform:translateY(0) rotate(0);opacity:0}
-    15%{opacity:.6}
-    100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+.scene.active{display:flex}
+@keyframes fade{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
 }
-
-.container{
-    max-width:480px;
-    width:100%;
-    margin:auto;
-    padding:35px 20px 45px;
-    text-align:center;
-    position:relative;
-    z-index:1;
-}
-
-.tag{
-    display:inline-block;
-    padding:9px 20px;
-    background:#ffffffa8;
-    border:1px solid white;
-    border-radius:30px;
-    font-size:10px;
-    letter-spacing:2px;
-    color:#54866b;
-    margin-bottom:25px;
-}
-
-h1{
-    font-family:'Playfair Display',serif;
-    font-size:37px;
-    line-height:1.3;
-    font-weight:500;
-    color:#356e50;
-}
-
-.day-count{
-    font-size:19px;
-    margin:15px 0;
-}
-
-.subtitle{
-    font-size:13px;
-    line-height:1.9;
-    margin-top:12px;
-    color:#759b82;
-}
-
-.gift-area{
-    height:210px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    margin:25px auto;
-    perspective:700px;
-}
-
-.gift{
-    width:125px;
-    height:105px;
-    position:relative;
-    border-radius:8px;
-    background:linear-gradient(135deg,#75c99a,#49a875);
-    box-shadow:0 18px 30px #4c9d7040;
-    animation:bounce 2s infinite ease-in-out;
-}
-
-.gift:before{
-    content:"";
-    position:absolute;
-    width:22px;
-    height:105px;
-    background:#fff8e9;
-    left:51px;
-}
-
-.lid{
-    position:absolute;
-    width:145px;
-    height:27px;
-    left:-10px;
-    top:-22px;
-    background:#91d9ad;
-    border-radius:7px;
-    z-index:2;
-}
-
-.lid:before{
-    content:"";
-    position:absolute;
-    width:22px;
-    height:27px;
-    left:61px;
-    background:#fff8e9;
-}
-
-.bow{
-    position:absolute;
-    top:-48px;
-    left:48px;
-    width:30px;
-    height:27px;
-    border:8px solid #fff8e9;
-    border-radius:50% 50% 0 50%;
-    transform:rotate(25deg);
-    z-index:3;
-}
-
-.bow:after{
-    content:"";
-    position:absolute;
-    width:30px;
-    height:27px;
-    border:8px solid #fff8e9;
-    border-radius:50% 50% 50% 0;
-    left:14px;
-    top:-8px;
-    transform:rotate(-55deg);
-}
-
-@keyframes bounce{
-    0%,100%{transform:translateY(0) rotate(-2deg)}
-    50%{transform:translateY(-12px) rotate(2deg)}
-}
-
-button{
-    font-family:inherit;
-    border:none;
-    cursor:pointer;
-}
-
-.open-btn{
-    padding:15px 35px;
-    border-radius:40px;
-    color:white;
-    font-size:14px;
-    background:linear-gradient(120deg,#55ad7c,#86d6a5);
-    box-shadow:0 9px 22px #4c9d7040;
-}
-
-.open-btn:active{
-    transform:scale(.96);
-}
-
-.hint{
-    margin-top:16px;
-    font-size:11px;
-    color:#83a58d;
-}
-
-#surprise{
-    display:none;
-    animation:appear 1s ease;
-}
-
-@keyframes appear{
-    from{opacity:0;transform:translateY(25px)}
-    to{opacity:1;transform:translateY(0)}
-}
-
 .card{
-    margin-top:30px;
-    padding:27px 20px;
-    border-radius:25px;
-    background:#ffffffbd;
-    border:1px solid white;
-    box-shadow:0 12px 35px #4d966a1b;
+ width:100%;
+ max-width:440px;
+ padding:30px 18px;
+ border:1px solid #f6c5dc;
+ border-radius:28px;
+ background:#ffffff13;
+ box-shadow:0 10px 35px #100a2c70;
+ backdrop-filter:blur(8px);
 }
-
-.card h2{
-    font-family:'Playfair Display',serif;
-    font-size:28px;
-    color:#43845c;
-    margin-bottom:14px;
+h1{color:#ffd6e8;font-size:35px;font-weight:normal}
+p{line-height:1.8;color:#ffeaf3;font-size:17px}
+button{
+ background:linear-gradient(135deg,#f3a6cb,#bd72a5);
+ border:1px solid #ffe2f0;
+ color:white;
+ padding:14px 27px;
+ border-radius:30px;
+ font-size:16px;
+ margin:20px 5px 0;
+ cursor:pointer;
 }
-
-.card p{
-    font-size:13px;
-    line-height:2;
-    color:#789783;
+.teddy{
+ font-size:100px;
+ display:block;
+ margin:25px auto;
+ animation:bounce 2s infinite ease-in-out;
+ filter:drop-shadow(0 8px 10px #1b102c88);
 }
-
-.section-title{
-    font-family:'Playfair Display',serif;
-    font-size:26px;
-    color:#43845c;
-    margin:38px 0 17px;
+@keyframes bounce{
+ 0%,100%{transform:translateY(0) rotate(-5deg)}
+ 50%{transform:translateY(-18px) rotate(5deg)}
 }
-
-/* PHOTO GALLERY */
-
-.gallery{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-    margin-top:22px;
-    width:100%;
+.envelope{
+ font-size:110px;
+ animation:bounce 2s infinite;
+ margin:25px;
 }
-
-.photo{
-    width:100%;
-    min-width:0;
-    overflow:hidden;
-    border-radius:15px;
-    background:#ffffffa8;
-    box-shadow:0 8px 20px #4c9d7020;
+.photos{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin:25px auto;
 }
-
-.photo img,
-.photo video{
-    display:block;
-    width:100%;
-    height:230px;
-    object-fit:cover;
-    border-radius:15px;
+.photos img{
+ width:100%;
+ height:210px;
+ object-fit:cover;
+ border:3px solid #ffd5e8;
+ border-radius:17px;
 }
-
-.photo img{
-    transition:transform .4s ease;
+.photo-caption{
+ background:#ffffff18;
+ padding:5px;
+ border-radius:12px;
 }
-
-.photo img:active{
-    transform:scale(1.04);
+.photo-caption p{font-size:13px;margin:5px}
+.cake-area{
+ position:relative;
+ width:260px;
+ height:210px;
+ margin:25px auto;
 }
-
-/* SHAYARI */
-
-.shayari{
-    margin-top:30px;
-    padding:20px 10px;
-    text-align:center;
+.cake{
+ position:absolute;
+ width:190px;
+ height:105px;
+ bottom:15px;
+ left:35px;
+ background:linear-gradient(to bottom,#fff0f5 0 25%,#f4a4c5 25% 65%,#fff0f5 65%);
+ border-radius:12px 12px 22px 22px;
+ box-shadow:0 8px 0 #bd6995;
 }
-
-.shayari-icon{
-    font-size:25px;
-    margin-bottom:10px;
+.cake-top{
+ position:absolute;
+ width:190px;
+ height:38px;
+ left:35px;
+ bottom:105px;
+ background:#fff0f5;
+ border:3px solid #f5b5d0;
+ border-radius:50%;
 }
-
-.shayari h3{
-    font-size:20px;
-    margin:12px 0;
+.cake-slice{
+ position:absolute;
+ width:75px;
+ height:85px;
+ right:15px;
+ bottom:15px;
+ background:#f5a5c7;
+ border:3px solid #fff0f5;
+ clip-path:polygon(0 0,100% 45%,100% 100%,0 100%);
+ transition:transform 1s ease;
 }
-
-.shayari p{
-    font-size:17px;
-    line-height:1.9;
-    color:#315d49;
+.cake-area.cut .cake-slice{
+ transform:translate(75px,-25px) rotate(18deg);
 }
-
-.shayari span{
-    display:block;
-    margin-top:15px;
-    font-size:13px;
-    line-height:1.8;
+.candle{
+ position:absolute;
+ z-index:3;
+ left:122px;
+ top:0;
+ font-size:40px;
+ animation:flicker .7s infinite alternate;
 }
-
-/* SECRET LETTER */
-
-.letter{
-    padding:26px 21px;
-    border-radius:22px;
-    background:#fffef8;
-    text-align:left;
-    box-shadow:0 10px 25px #4c9d701c;
+@keyframes flicker{
+ from{transform:scale(1)}
+ to{transform:scale(1.15)}
 }
-
-.letter h3{
-    font-family:'Playfair Display',serif;
-    text-align:center;
-    font-size:27px;
-    color:#548e68;
-    margin-bottom:18px;
+#cutMessage{display:none}
+#cutMessage.show{display:block}
+.heart{
+ font-size:35px;
+ animation:bounce 2s infinite;
+ color:#ffb8d9;
 }
-
-.letter p{
-    font-size:13px;
-    line-height:2;
-    color:#819b86;
+.final-photo{
+ width:230px;
+ height:290px;
+ object-fit:cover;
+ border-radius:22px;
+ border:4px solid #ffd5e8;
 }
-
-.music-btn{
-    margin-top:26px;
-    padding:13px 25px;
-    border-radius:30px;
-    color:#477e59;
-    background:white;
-    border:1px solid #b5e4c5;
-    font-size:12px;
-    box-shadow:0 6px 15px #4c9d7017;
-}
-
-footer{
-    margin-top:35px;
-    font-size:11px;
-    color:#83a58d;
-}
-
-/* MOBILE RESPONSIVE */
-
-@media(max-width:360px){
-
-    .photo img,
-    .photo video{
-        height:190px;
-    }
-
-    h1{
-        font-size:32px;
-    }
-
-    .section-title{
-        font-size:23px;
-    }
-}
-
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<!-- 1. ENVELOPE -->
 
-    <div class="tag">A LITTLE SURPRISE FOR YOU ✨</div>
+<section class="scene active" id="s1">
+<div class="card">
+<p>A SPECIAL SURPRISE FOR YOU</p>
+<h1>Hey My Love ❤️</h1>
+<div class="envelope">💌</div>
+<p>I made something special just for you...</p>
+<button onclick="go(2)">Open Your Gift 💗</button>
+</div>
+</section>
 
-    <div class="day-count">3/7 💚</div>
+<!-- 2. TEDDY -->
 
-    <h1>For You, Prerna</h1>
+<section class="scene" id="s2">
+<div class="card">
+<p>Someone special is waiting for you!</p>
+<h1>Welcome Prerna ❤️</h1>
+<div class="teddy">🧸</div>
+<p>A little teddy with lots of love and hugs!</p>
+<button onclick="go(3)">Continue ✨</button>
+</div>
+</section>
 
-    <p class="subtitle">
-        A little box full of love, memories<br>
-        and everything I wish to tell you.
-    </p>
+<!-- 3. CAKE -->
 
-    <div class="gift-area" id="giftArea">
-        <div class="gift">
-            <div class="lid"></div>
-            <div class="bow"></div>
-        </div>
-    </div>
+<section class="scene" id="s3">
+<div class="card">
+<p>It's your special day!</p>
+<h1>Happy Birthday Prerna 🎂</h1>
+<div class="teddy">🧸</div>
+<p>Now it's time to cut your birthday cake!</p>
 
-    <button class="open-btn" id="openBtn">
-        Open Your Gift 🎁
-    </button>
+<div class="cake-area" id="cake">
+<div class="candle">🕯️</div>
+<div class="cake"></div>
+<div class="cake-top"></div>
+<div class="cake-slice"></div>
+</div>
 
-    <p class="hint" id="hint">
-        Made with love, just for you ♡
-    </p>
+<p id="cutMessage">Yay! Cake cutting complete! 🎉❤️</p>
 
-    <div id="surprise">
+<button id="cutBtn" onclick="cutCake()">Cut The Cake 🎂</button>
+<button id="nextBtn" style="display:none" onclick="go(4)">
+See Memories 💗
+</button>
+</div>
+</section>
 
-        <!-- BIRTHDAY CARD -->
+<!-- 4. MEMORIES -->
 
-        <div class="card">
-            <h2>Happy Birthday, Prerna! 🎂</h2>
+<section class="scene" id="s4">
+<div class="card">
+<h1>Beautiful Memories ❤️</h1>
+<div class="teddy">🧸</div>
+<p>Four pictures, countless beautiful feelings...</p>
 
-            <p>
-                Today is all about you. May your smile always shine,
-                your dreams come true and every new day bring you
-                endless happiness. You deserve all the beautiful
-                things in this world. 💚
-            </p>
-        </div>
+<div class="photos">
 
-        <!-- MEMORIES SECTION -->
+<div class="photo-caption">
+<img src="assets/photo1.jpg" alt="Memory 1">
+<p>Little Prerna 🌸</p>
+</div>
 
-        <h2 class="section-title">
-            Our Little Memories 📸
-        </h2>
+<div class="photo-caption">
+<img src="assets/photo2.jpg" alt="Memory 2">
+<p>Sweet Memories 💗</p>
+</div>
 
-        <p class="subtitle">
-            Every picture has a little story...
-        </p>
+<div class="photo-caption">
+<img src="assets/photo3.jpg" alt="Memory 3">
+<p>Beautiful Smile ❤️</p>
+</div>
 
-        <div class="gallery">
-
-            <div class="photo">
-                <img src="assets/photo1.jpg" alt="Memory 1">
-            </div>
-
-            <div class="photo">
-                <img src="assets/photo2.jpg" alt="Memory 2">
-            </div>
-
-            <div class="photo">
-                <video controls playsinline preload="metadata">
-                    <source src="assets/memory.mp4" type="video/mp4">
-                    Your browser does not support video.
-                </video>
-            </div>
-
-        </div>
-
-        <!-- SHAYARI SECTION -->
-
-        <div class="shayari">
-
-            <div class="shayari-icon">🌷</div>
-
-            <h3>A Few Words For You</h3>
-
-            <p>
-                कुछ ख्वाब तेरे नाम कर दूँ,<br>
-                कुछ खुशियाँ तेरे नाम कर दूँ।<br><br>
-
-                तू मुस्कुराए बस हर पल यूँ ही,<br>
-                अपनी हर दुआ तेरे नाम कर दूँ।<br><br>
-
-                तेरी हँसी यूँ ही खिलती रहे,<br>
-                तेरी दुनिया खुशियों से सजती रहे। 🌷
-            </p>
-
-            <span>
-                Day 3 of 7 • Something Special Awaits ✨
-            </span>
-
-            <span>
-                Happy Birthday, Prerna! 💚
-            </span>
-
-        </div>
-
-        <!-- SECRET LETTER -->
-
-        <h2 class="section-title">
-            A Secret Letter 💌
-        </h2>
-
-        <div class="letter">
-
-            <h3>Dear Prerna,</h3>
-
-            <p>
-                I don't know how to put every feeling into words,
-                but I want you to know that you are special.
-                I hope this little surprise brings a beautiful
-                smile to your face.
-
-                <br><br>
-
-                Keep smiling, keep shining and never stop
-                believing in yourself.
-
-                <br><br>
-
-                May your life always be filled with happiness
-                and beautiful moments.
-
-                <br><br>
-
-                With lots of love,<br>
-                Someone who made this just for you. 💚
-            </p>
-
-        </div>
-
-        <button class="music-btn" id="musicBtn">
-            ▶ Play Our Song 🎵
-        </button>
-
-        <footer>
-            Made with ♡ and lots of love<br>
-            Just for Prerna
-        </footer>
-
-    </div>
+<div class="photo-caption">
+<img src="assets/photo4.jpg" alt="Memory 4">
+<p>Always Special ✨</p>
+</div>
 
 </div>
 
-<!-- BACKGROUND MUSIC -->
+<button onclick="go(5)">One Last Surprise 💌</button>
+</div>
+</section>
 
-<audio id="bgMusic" loop>
-    <source src="birthday-music.mp3" type="audio/mpeg">
-</audio>
+<!-- 5. LOVE LETTER -->
+
+<section class="scene" id="s5">
+<div class="card">
+<div class="teddy">🧸</div>
+<h1>Dear Prerna ❤️</h1>
+<p>
+You are a beautiful part of my world.<br>
+May your smile never fade,<br>
+may your dreams come true,<br>
+and may happiness always find you.
+</p>
+<div class="heart">♡</div>
+<button onclick="go(6)">Open Final Gift 💗</button>
+</div>
+</section>
+
+<!-- 6. FINAL -->
+
+<section class="scene" id="s6">
+<div class="card">
+<p>Today is all about you!</p>
+<h1>Happy Birthday</h1>
+<h1>Prerna ❤️</h1>
+
+<img class="final-photo"
+src="assets/photo4.jpg" alt="Prerna">
+
+<div class="teddy">🧸</div>
+<p>Keep smiling, keep shining, beautiful!</p>
+<h1>Love You! 💗</h1>
+<div class="heart">♡</div>
+<button onclick="go(1)">Watch Again ↻</button>
+</div>
+</section>
 
 <script>
-
-const openBtn = document.getElementById("openBtn");
-const surprise = document.getElementById("surprise");
-const giftArea = document.getElementById("giftArea");
-const hint = document.getElementById("hint");
-const music = document.getElementById("bgMusic");
-const musicBtn = document.getElementById("musicBtn");
-
-openBtn.addEventListener("click",function(){
-
-    surprise.style.display = "block";
-    giftArea.style.display = "none";
-    openBtn.style.display = "none";
-    hint.style.display = "none";
-
-    surprise.scrollIntoView({
-        behavior:"smooth"
-    });
-
-});
-
-musicBtn.addEventListener("click",function(){
-
-    if(music.paused){
-
-        music.play().then(function(){
-
-            musicBtn.innerHTML = "❚❚ Pause Song 🎵";
-
-        }).catch(function(){
-
-            alert("Please check your music file name and location.");
-
-        });
-
-    }else{
-
-        music.pause();
-        musicBtn.innerHTML = "▶ Play Our Song 🎵";
-
-    }
-
-});
-
-// FLOATING HEARTS
-
-for(let i=0;i<20;i++){
-
-    const heart = document.createElement("div");
-
-    heart.className = "heart";
-
-    heart.innerHTML = Math.random()>.5 ? "♡" : "♥";
-
-    heart.style.left = Math.random()*100+"vw";
-
-    heart.style.animationDuration =
-        (6+Math.random()*8)+"s";
-
-    heart.style.animationDelay =
-        Math.random()*8+"s";
-
-    heart.style.fontSize =
-        (12+Math.random()*20)+"px";
-
-    document.body.appendChild(heart);
-
+function go(number){
+ document.querySelectorAll('.scene').forEach(s=>{
+  s.classList.remove('active');
+ });
+ document.getElementById('s'+number).classList.add('active');
+ window.scrollTo(0,0);
 }
 
+function cutCake(){
+ const cake=document.getElementById('cake');
+ cake.classList.add('cut');
+
+ document.getElementById('cutMessage').classList.add('show');
+ document.getElementById('cutBtn').style.display='none';
+ document.getElementById('nextBtn').style.display='inline-block';
+}
 </script>
 
 </body>
