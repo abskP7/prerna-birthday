@@ -1,53 +1,148 @@
-// input.js — keyboard and touch/swipe input
-// canvas is defined in render.js (loaded before this file)
-// dir, nextDir, phase, start are defined in game.js (loaded after this file)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080817">
+  <title>For Prerna ❤️ | A Special Birthday</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-// ── Keyboard ──────────────────────────────────────────────────────────────
+  <audio id="birthdaySong" src="assets/Haareya.mp3" loop preload="auto"></audio>
 
-var KEY_MAP = { 37: 'left', 38: 'up', 39: 'right', 40: 'down' };
+  <div class="stars" id="stars"></div>
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
 
-document.addEventListener('keydown', function(e) {
-  var action = KEY_MAP[e.keyCode];
-  if (!action) return;
-  e.preventDefault();
+  <!-- SCENE 1: ENVELOPE -->
+  <section class="scene active" id="envelopeScene">
+    <div class="intro-label">A SPECIAL SURPRISE FOR YOU</div>
 
-  if (phase !== 'running') { start(); return; }
+    <div class="envelope-wrap" id="envelope">
+      <div class="envelope">
+        <div class="envelope-back"></div>
+        <div class="letter">
+          <span>To My Dearest</span>
+          <h2>Prerna ❤️</h2>
+          <p>Something special awaits you...</p>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax">♥</div>
+      </div>
+    </div>
 
-  if (action === 'left'  && dir.x === 0) nextDir = { x: -1, y:  0 };
-  if (action === 'right' && dir.x === 0) nextDir = { x:  1, y:  0 };
-  if (action === 'up'    && dir.y === 0) nextDir = { x:  0, y: -1 };
-  if (action === 'down'  && dir.y === 0) nextDir = { x:  0, y:  1 };
-});
+    <h1 class="intro-title">A Little Surprise</h1>
+    <p class="intro-text">Made with love, only for you.</p>
+    <button class="main-btn" id="openLetter">Open Your Letter ✉️</button>
+    <p class="tiny-note">Tap to begin your surprise ♡</p>
+  </section>
 
-// ── Touch / swipe ─────────────────────────────────────────────────────────
+  <!-- SCENE 2: TEDDY -->
+  <section class="scene" id="teddyScene">
+    <div class="top-tag">A LITTLE MAGIC FOR YOU ✨</div>
+    <div class="scene-content">
+      <p class="eyebrow">Someone special deserves</p>
+      <h1 class="gold-title">All the happiness<br>in the world</h1>
 
-var touchStart = null;
+      <div class="teddy" id="teddy">🧸</div>
 
-canvas.addEventListener('touchstart', function(e) {
-  e.preventDefault();
-  var t = e.touches[0];
-  touchStart = { x: t.clientX, y: t.clientY };
-}, { passive: false });
+      <div class="floating-heart">♥</div>
+      <p class="sweet-text">Sending you the biggest hug, Prerna!</p>
+      <button class="main-btn" id="teddyNext">There's More For You →</button>
+    </div>
+  </section>
 
-canvas.addEventListener('touchend', function(e) {
-  e.preventDefault();
-  if (!touchStart) return;
+  <!-- SCENE 3: CAKE -->
+  <section class="scene" id="cakeScene">
+    <div class="top-tag">LET'S CELEBRATE 🎉</div>
+    <div class="scene-content">
+      <p class="eyebrow">A very special day for</p>
+      <h1 class="gold-title">Happy Birthday<br>Prerna!</h1>
 
-  var t  = e.changedTouches[0];
-  var dx = t.clientX - touchStart.x;
-  var dy = t.clientY - touchStart.y;
-  touchStart = null;
+      <div class="cake-area">
+        <div class="flame" id="flame">🔥</div>
+        <div class="candle"></div>
+        <div class="cake-top"></div>
+        <div class="cake-body">
+          <div class="icing"></div>
+          <div class="cake-decoration">♡ ♡ ♡</div>
+        </div>
+        <div class="cake-plate"></div>
+      </div>
 
-  if (phase !== 'running') { start(); return; }
+      <p class="sweet-text" id="cakeMessage">Make this moment yours ❤️</p>
+      <button class="main-btn" id="cutCake">Cut Your Cake 🎂</button>
+      <button class="text-btn hidden" id="wishNext">Make a Wish ✨ →</button>
+    </div>
+  </section>
 
-  // Ignore taps — require a real swipe
-  if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+  <!-- SCENE 4: WISH -->
+  <section class="scene" id="wishScene">
+    <div class="scene-content">
+      <div class="wish-stars">✦ ✧ ✦</div>
+      <div class="wish-icon">🌠</div>
+      <h1 class="gold-title">Close Your Eyes</h1>
+      <p class="wish-text">
+        Make a beautiful wish, Prerna.<br>
+        May every little dream of yours<br>
+        find its way to you.
+      </p>
+      <button class="main-btn" id="wishButton">I Made My Wish 💫</button>
+    </div>
+  </section>
 
-  if (Math.abs(dx) > Math.abs(dy)) {
-    if (dx > 0 && dir.x === 0) nextDir = { x:  1, y: 0 };
-    if (dx < 0 && dir.x === 0) nextDir = { x: -1, y: 0 };
-  } else {
-    if (dy > 0 && dir.y === 0) nextDir = { x: 0, y:  1 };
-    if (dy < 0 && dir.y === 0) nextDir = { x: 0, y: -1 };
-  }
-}, { passive: false });
+  <!-- SCENE 5: SCRAPBOOK -->
+  <section class="scene" id="memoryScene">
+    <div class="scene-content memory-content">
+      <div class="top-tag">LITTLE MOMENTS, BIG MEMORIES</div>
+      <p class="eyebrow">A collection of smiles</p>
+      <h1 class="gold-title">Beautiful Memories</h1>
+      <p class="memory-intro">Every picture has a story, and yours is beautiful.</p>
+
+      <div class="scrapbook">
+        <div class="photo-card photo-one">
+          <img src="assets/photo1.jpg" alt="Prerna memory 1">
+          <span>Sweetest smile ♡</span>
+        </div>
+        <div class="photo-card photo-two">
+          <img src="assets/photo2.jpg" alt="Prerna memory 2">
+          <span>Little moments ✨</span>
+        </div>
+        <div class="photo-card photo-three">
+          <img src="assets/photo3.jpg" alt="Prerna memory 3">
+          <span>Beautiful you ♥</span>
+        </div>
+        <div class="photo-card photo-four">
+          <img src="assets/photo4.jpg" alt="Prerna memory 4">
+          <span>Forever special ♡</span>
+        </div>
+      </div>
+
+      <button class="main-btn" id="finalNext">One Last Thing ❤️</button>
+    </div>
+  </section>
+
+  <!-- SCENE 6: FINAL -->
+  <section class="scene" id="finalScene">
+    <div class="final-content">
+      <div class="final-crown">✦</div>
+      <p class="eyebrow">TODAY IS ALL ABOUT YOU</p>
+      <h1 class="final-title">Happy Birthday</h1>
+      <h2 class="prerna-name">Prerna ❤️</h2>
+      <div class="final-line"></div>
+      <p class="final-message">
+        May your life always be filled with<br>
+        endless smiles, beautiful moments,<br>
+        and all the love you deserve.
+      </p>
+      <div class="final-hearts">♡ ♥ ♡</div>
+      <p class="signature">With lots of love, just for you.</p>
+      <button class="main-btn" id="replay">Replay Your Surprise ↺</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
