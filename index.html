@@ -1,302 +1,148 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prerna's Birthday Surprise ❤️</title>
-
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- color:white;
- text-align:center;
- font-family:Georgia,serif;
- background:linear-gradient(145deg,#211633,#51365d,#a66c91);
- overflow-x:hidden;
-}
-.scene{
- display:none;
- min-height:100vh;
- padding:35px 18px;
- justify-content:center;
- align-items:center;
- flex-direction:column;
- animation:fade 1s;
-}
-.scene.active{display:flex}
-@keyframes fade{
- from{opacity:0;transform:translateY(15px)}
- to{opacity:1;transform:translateY(0)}
-}
-.card{
- width:100%;
- max-width:440px;
- padding:30px 18px;
- border:1px solid #f6c5dc;
- border-radius:28px;
- background:#ffffff13;
- box-shadow:0 10px 35px #100a2c70;
- backdrop-filter:blur(8px);
-}
-h1{color:#ffd6e8;font-size:35px;font-weight:normal}
-p{line-height:1.8;color:#ffeaf3;font-size:17px}
-button{
- background:linear-gradient(135deg,#f3a6cb,#bd72a5);
- border:1px solid #ffe2f0;
- color:white;
- padding:14px 27px;
- border-radius:30px;
- font-size:16px;
- margin:20px 5px 0;
- cursor:pointer;
-}
-.teddy{
- font-size:100px;
- display:block;
- margin:25px auto;
- animation:bounce 2s infinite ease-in-out;
- filter:drop-shadow(0 8px 10px #1b102c88);
-}
-@keyframes bounce{
- 0%,100%{transform:translateY(0) rotate(-5deg)}
- 50%{transform:translateY(-18px) rotate(5deg)}
-}
-.envelope{
- font-size:110px;
- animation:bounce 2s infinite;
- margin:25px;
-}
-.photos{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
- margin:25px auto;
-}
-.photos img{
- width:100%;
- height:210px;
- object-fit:cover;
- border:3px solid #ffd5e8;
- border-radius:17px;
-}
-.photo-caption{
- background:#ffffff18;
- padding:5px;
- border-radius:12px;
-}
-.photo-caption p{font-size:13px;margin:5px}
-.cake-area{
- position:relative;
- width:260px;
- height:210px;
- margin:25px auto;
-}
-.cake{
- position:absolute;
- width:190px;
- height:105px;
- bottom:15px;
- left:35px;
- background:linear-gradient(to bottom,#fff0f5 0 25%,#f4a4c5 25% 65%,#fff0f5 65%);
- border-radius:12px 12px 22px 22px;
- box-shadow:0 8px 0 #bd6995;
-}
-.cake-top{
- position:absolute;
- width:190px;
- height:38px;
- left:35px;
- bottom:105px;
- background:#fff0f5;
- border:3px solid #f5b5d0;
- border-radius:50%;
-}
-.cake-slice{
- position:absolute;
- width:75px;
- height:85px;
- right:15px;
- bottom:15px;
- background:#f5a5c7;
- border:3px solid #fff0f5;
- clip-path:polygon(0 0,100% 45%,100% 100%,0 100%);
- transition:transform 1s ease;
-}
-.cake-area.cut .cake-slice{
- transform:translate(75px,-25px) rotate(18deg);
-}
-.candle{
- position:absolute;
- z-index:3;
- left:122px;
- top:0;
- font-size:40px;
- animation:flicker .7s infinite alternate;
-}
-@keyframes flicker{
- from{transform:scale(1)}
- to{transform:scale(1.15)}
-}
-#cutMessage{display:none}
-#cutMessage.show{display:block}
-.heart{
- font-size:35px;
- animation:bounce 2s infinite;
- color:#ffb8d9;
-}
-.final-photo{
- width:230px;
- height:290px;
- object-fit:cover;
- border-radius:22px;
- border:4px solid #ffd5e8;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080817">
+  <title>For Prerna ❤️ | A Special Birthday</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<!-- 1. ENVELOPE -->
+  <audio id="birthdaySong" src="assets/Haareya.mp3" loop preload="auto"></audio>
 
-<section class="scene active" id="s1">
-<div class="card">
-<p>A SPECIAL SURPRISE FOR YOU</p>
-<h1>Hey My Love ❤️</h1>
-<div class="envelope">💌</div>
-<p>I made something special just for you...</p>
-<button onclick="go(2)">Open Your Gift 💗</button>
-</div>
-</section>
+  <div class="stars" id="stars"></div>
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
 
-<!-- 2. TEDDY -->
+  <!-- SCENE 1: ENVELOPE -->
+  <section class="scene active" id="envelopeScene">
+    <div class="intro-label">A SPECIAL SURPRISE FOR YOU</div>
 
-<section class="scene" id="s2">
-<div class="card">
-<p>Someone special is waiting for you!</p>
-<h1>Welcome Prerna ❤️</h1>
-<div class="teddy">🧸</div>
-<p>A little teddy with lots of love and hugs!</p>
-<button onclick="go(3)">Continue ✨</button>
-</div>
-</section>
+    <div class="envelope-wrap" id="envelope">
+      <div class="envelope">
+        <div class="envelope-back"></div>
+        <div class="letter">
+          <span>To My Dearest</span>
+          <h2>Prerna ❤️</h2>
+          <p>Something special awaits you...</p>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax">♥</div>
+      </div>
+    </div>
 
-<!-- 3. CAKE -->
+    <h1 class="intro-title">A Little Surprise</h1>
+    <p class="intro-text">Made with love, only for you.</p>
+    <button class="main-btn" id="openLetter">Open Your Letter ✉️</button>
+    <p class="tiny-note">Tap to begin your surprise ♡</p>
+  </section>
 
-<section class="scene" id="s3">
-<div class="card">
-<p>It's your special day!</p>
-<h1>Happy Birthday Prerna 🎂</h1>
-<div class="teddy">🧸</div>
-<p>Now it's time to cut your birthday cake!</p>
+  <!-- SCENE 2: TEDDY -->
+  <section class="scene" id="teddyScene">
+    <div class="top-tag">A LITTLE MAGIC FOR YOU ✨</div>
+    <div class="scene-content">
+      <p class="eyebrow">Someone special deserves</p>
+      <h1 class="gold-title">All the happiness<br>in the world</h1>
 
-<div class="cake-area" id="cake">
-<div class="candle">🕯️</div>
-<div class="cake"></div>
-<div class="cake-top"></div>
-<div class="cake-slice"></div>
-</div>
+      <div class="teddy" id="teddy">🧸</div>
 
-<p id="cutMessage">Yay! Cake cutting complete! 🎉❤️</p>
+      <div class="floating-heart">♥</div>
+      <p class="sweet-text">Sending you the biggest hug, Prerna!</p>
+      <button class="main-btn" id="teddyNext">There's More For You →</button>
+    </div>
+  </section>
 
-<button id="cutBtn" onclick="cutCake()">Cut The Cake 🎂</button>
-<button id="nextBtn" style="display:none" onclick="go(4)">
-See Memories 💗
-</button>
-</div>
-</section>
+  <!-- SCENE 3: CAKE -->
+  <section class="scene" id="cakeScene">
+    <div class="top-tag">LET'S CELEBRATE 🎉</div>
+    <div class="scene-content">
+      <p class="eyebrow">A very special day for</p>
+      <h1 class="gold-title">Happy Birthday<br>Prerna!</h1>
 
-<!-- 4. MEMORIES -->
+      <div class="cake-area">
+        <div class="flame" id="flame">🔥</div>
+        <div class="candle"></div>
+        <div class="cake-top"></div>
+        <div class="cake-body">
+          <div class="icing"></div>
+          <div class="cake-decoration">♡ ♡ ♡</div>
+        </div>
+        <div class="cake-plate"></div>
+      </div>
 
-<section class="scene" id="s4">
-<div class="card">
-<h1>Beautiful Memories ❤️</h1>
-<div class="teddy">🧸</div>
-<p>Four pictures, countless beautiful feelings...</p>
+      <p class="sweet-text" id="cakeMessage">Make this moment yours ❤️</p>
+      <button class="main-btn" id="cutCake">Cut Your Cake 🎂</button>
+      <button class="text-btn hidden" id="wishNext">Make a Wish ✨ →</button>
+    </div>
+  </section>
 
-<div class="photos">
+  <!-- SCENE 4: WISH -->
+  <section class="scene" id="wishScene">
+    <div class="scene-content">
+      <div class="wish-stars">✦ ✧ ✦</div>
+      <div class="wish-icon">🌠</div>
+      <h1 class="gold-title">Close Your Eyes</h1>
+      <p class="wish-text">
+        Make a beautiful wish, Prerna.<br>
+        May every little dream of yours<br>
+        find its way to you.
+      </p>
+      <button class="main-btn" id="wishButton">I Made My Wish 💫</button>
+    </div>
+  </section>
 
-<div class="photo-caption">
-<img src="assets/photo1.jpg" alt="Memory 1">
-<p>Little Prerna 🌸</p>
-</div>
+  <!-- SCENE 5: SCRAPBOOK -->
+  <section class="scene" id="memoryScene">
+    <div class="scene-content memory-content">
+      <div class="top-tag">LITTLE MOMENTS, BIG MEMORIES</div>
+      <p class="eyebrow">A collection of smiles</p>
+      <h1 class="gold-title">Beautiful Memories</h1>
+      <p class="memory-intro">Every picture has a story, and yours is beautiful.</p>
 
-<div class="photo-caption">
-<img src="assets/photo2.jpg" alt="Memory 2">
-<p>Sweet Memories 💗</p>
-</div>
+      <div class="scrapbook">
+        <div class="photo-card photo-one">
+          <img src="assets/photo1.jpg" alt="Prerna memory 1">
+          <span>Sweetest smile ♡</span>
+        </div>
+        <div class="photo-card photo-two">
+          <img src="assets/photo2.jpg" alt="Prerna memory 2">
+          <span>Little moments ✨</span>
+        </div>
+        <div class="photo-card photo-three">
+          <img src="assets/photo3.jpg" alt="Prerna memory 3">
+          <span>Beautiful you ♥</span>
+        </div>
+        <div class="photo-card photo-four">
+          <img src="assets/photo4.jpg" alt="Prerna memory 4">
+          <span>Forever special ♡</span>
+        </div>
+      </div>
 
-<div class="photo-caption">
-<img src="assets/photo3.jpg" alt="Memory 3">
-<p>Beautiful Smile ❤️</p>
-</div>
+      <button class="main-btn" id="finalNext">One Last Thing ❤️</button>
+    </div>
+  </section>
 
-<div class="photo-caption">
-<img src="assets/photo4.jpg" alt="Memory 4">
-<p>Always Special ✨</p>
-</div>
+  <!-- SCENE 6: FINAL -->
+  <section class="scene" id="finalScene">
+    <div class="final-content">
+      <div class="final-crown">✦</div>
+      <p class="eyebrow">TODAY IS ALL ABOUT YOU</p>
+      <h1 class="final-title">Happy Birthday</h1>
+      <h2 class="prerna-name">Prerna ❤️</h2>
+      <div class="final-line"></div>
+      <p class="final-message">
+        May your life always be filled with<br>
+        endless smiles, beautiful moments,<br>
+        and all the love you deserve.
+      </p>
+      <div class="final-hearts">♡ ♥ ♡</div>
+      <p class="signature">With lots of love, just for you.</p>
+      <button class="main-btn" id="replay">Replay Your Surprise ↺</button>
+    </div>
+  </section>
 
-</div>
-
-<button onclick="go(5)">One Last Surprise 💌</button>
-</div>
-</section>
-
-<!-- 5. LOVE LETTER -->
-
-<section class="scene" id="s5">
-<div class="card">
-<div class="teddy">🧸</div>
-<h1>Dear Prerna ❤️</h1>
-<p>
-You are a beautiful part of my world.<br>
-May your smile never fade,<br>
-may your dreams come true,<br>
-and may happiness always find you.
-</p>
-<div class="heart">♡</div>
-<button onclick="go(6)">Open Final Gift 💗</button>
-</div>
-</section>
-
-<!-- 6. FINAL -->
-
-<section class="scene" id="s6">
-<div class="card">
-<p>Today is all about you!</p>
-<h1>Happy Birthday</h1>
-<h1>Prerna ❤️</h1>
-
-<img class="final-photo"
-src="assets/photo4.jpg" alt="Prerna">
-
-<div class="teddy">🧸</div>
-<p>Keep smiling, keep shining, beautiful!</p>
-<h1>Love You! 💗</h1>
-<div class="heart">♡</div>
-<button onclick="go(1)">Watch Again ↻</button>
-</div>
-</section>
-
-<script>
-function go(number){
- document.querySelectorAll('.scene').forEach(s=>{
-  s.classList.remove('active');
- });
- document.getElementById('s'+number).classList.add('active');
- window.scrollTo(0,0);
-}
-
-function cutCake(){
- const cake=document.getElementById('cake');
- cake.classList.add('cut');
-
- document.getElementById('cutMessage').classList.add('show');
- document.getElementById('cutBtn').style.display='none';
- document.getElementById('nextBtn').style.display='inline-block';
-}
-</script>
-
+  <script src="script.js"></script>
 </body>
 </html>
